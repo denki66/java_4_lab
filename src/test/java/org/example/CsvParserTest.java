@@ -7,10 +7,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
- * Класс для тестирования CsvParser
+ * Класс для модульного тестирования (Unit-тестов) логики парсинга CSV файла.
+ * Проверяет работоспособность методов класса {@link CsvParser}.
  */
 class CsvParserTest {
 
+    /**
+     * Тестирует метод чтения из файла loadPersons.
+     * Проверяет, что список создается корректно, количество считанных записей
+     * соответствует тестовому файлу, и все поля первого объекта заполнены правильно.
+     */
     @Test
     void testLoadPersons() {
         CsvParser parser = new CsvParser();

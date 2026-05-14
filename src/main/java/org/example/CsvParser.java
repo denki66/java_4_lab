@@ -2,7 +2,6 @@ package org.example;
 
 import com.opencsv.CSVReader;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
@@ -10,8 +9,20 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Класс, отвечающий за чтение и парсинг CSV файла.
+ * Содержит логику преобразования текстовых строк из файла в Java-объекты.
+ */
 public class CsvParser {
 
+    /**
+     * Метод для загрузки списка людей из указанного CSV файла.
+     * Читает файл построчно, разбивает строки по заданному разделителю и формирует
+     * объекты сущностей {@link Person} и {@link Division}. Одинаковые подразделения не дублируются.
+     *
+     * @param filePath Относительный путь к CSV файлу (файл должен лежать в папке resources)
+     * @return Список (List) объектов типа Person, считанных из файла
+     */
     public  List<Person> loadPersons(String filePath)
     {
         List<Person> persons = new ArrayList<>();
